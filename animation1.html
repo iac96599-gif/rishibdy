@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main padaav...</title>
+<link href="https://fonts.googleapis.com/css2?family=Nosifer&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 2C12 4 20 11 23 19L19 23C11 18 5 11 2 2Z' fill='%23dfe4e8' stroke='%23333'/%3E%3Cpath d='M18 24L24 18' stroke='%23999' stroke-width='3'/%3E%3Cpath d='M22 22L29 29' stroke='%234a2412' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M3 3l5 4-2 3z' fill='%23a80f12'/%3E%3C/svg%3E") 2 2, pointer}
+html,body{height:100%;overflow:hidden;background:#000;color:#dfe6ee;font-family:'VT323',monospace}
+body{background:linear-gradient(#02040c,#0d1830 70%,#1b2a45)}
+#scene{position:fixed;inset:0;width:100%;height:100%}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:2}
+#story{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:rgba(0,0,0,.55)}
+#line{font-size:clamp(26px,6vw,44px);max-width:760px;text-shadow:2px 0 #a80f12}
+button{font:inherit;font-size:28px;color:#dfe6ee;background:#000;border:2px solid #8aa;padding:10px 28px;margin:12px}
+button:hover:enabled,button:focus-visible{border-color:#e01418;box-shadow:0 0 14px #a80f12}
+button:disabled{opacity:.35}
+#task{position:fixed;top:12px;right:12px;z-index:4;max-width:min(78vw,320px);font-size:24px;background:#000c;border:2px solid #a80f12;padding:10px 14px;display:none}
+.hot{outline:none}.hot:hover,.hot:focus-visible{filter:drop-shadow(0 0 8px #fc6)}
+.arrow{fill:#ff2a2a;font:22px 'VT323',monospace;animation:bob .6s infinite alternate}
+#scare{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:#200;overflow:hidden}
+#scare .face{width:115vmax;animation:shrink 1.4s ease-in forwards,shake .12s infinite}
+#film{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;background:#000;animation:zoom 1.8s ease-in}
+video{width:100%;max-height:80%}
+@keyframes bob{to{translate:0 8px}}
+@keyframes shrink{0%{transform:scale(.3)}20%,55%{transform:scale(1.25)}100%{transform:scale(.15)}}
+@keyframes shake{33%{translate:-4vw 2vh}66%{translate:3vw -2vh}}
+@keyframes zoom{from{transform:scale(.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){#scare .face,.arrow,#film{animation:none}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet"></svg>
+<canvas id="snow"></canvas>
+<div id="task" aria-live="polite"></div>
+<div id="story"><p id="line"></p><div id="btns"><button id="start">▶ Andar ka raaz...</button></div></div>
+<div id="scare" aria-hidden="true"><svg class="face" viewBox="0 0 200 200">
+<defs><radialGradient id="skin" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#d8d6c8"/><stop offset=".6" stop-color="#8d9182"/><stop offset="1" stop-color="#1d211c"/></radialGradient>
+<filter id="grain" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence baseFrequency=".09" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence baseFrequency=".7" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode in="d"/><feMergeNode/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<g filter="url(#grain)">
+<path d="M100 8C45 8 30 70 22 195h156C170 70 155 8 100 8Z" fill="#050505"/>
+<path d="M100 26C62 26 52 66 57 105c5 42 24 82 43 82s38-40 43-82c5-39-5-79-43-79Z" fill="url(#skin)"/>
+<g filter="url(#soft)" fill="#0a0202"><ellipse cx="79" cy="87" rx="17" ry="14"/><ellipse cx="121" cy="87" rx="17" ry="14"/><ellipse cx="100" cy="148" rx="17" ry="28"/></g>
+<circle cx="80" cy="88" r="4" fill="#eee"/><circle cx="120" cy="88" r="4" fill="#eee"/><circle cx="80" cy="88" r="1.5"/><circle cx="120" cy="88" r="1.5"/>
+<path d="M76 98q-3 20 2 40M124 98q4 26-3 50M110 170l3 22M94 38l6 14-5 9 7 13" stroke="#6b0305" stroke-width="2.5" fill="none"/>
+<path d="M88 130l4 9 4-9 4 8 4-8 4 9 4-9" fill="#b9ab85"/>
+<path d="M80 24C58 60 72 100 56 180M118 24c26 40 4 80 28 160M100 22q-18 30-12 56" stroke="#030303" stroke-width="5" fill="none"/>
+</g></svg></div>
+<div id="film"><video id="vid" src="rishibdywish.mp4" playsinline preload="auto"></video><p id="err"></p><div id="after" hidden><button id="again">Play again</button><button id="next">Next</button></div></div>
+<script>
+const $=q=>document.querySelector(q), svg=$('#scene'), line=$('#line'), btns=$('#btns');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ctx,master,timer;
+function tone(f,dur,vol,type='sine',when=0){
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+when;
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(master);o.start(t);o.stop(t+dur);
+}
+function noiseSrc(freq,vol,loop){
+  const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=b;s.loop=loop;f.type='bandpass';f.frequency.value=freq;f.Q.value=loop?6:1;g.gain.value=vol;
+  s.connect(f).connect(g).connect(master);s.start();
+  if(!loop)s.stop(ctx.currentTime+1.4);
+  return f;
+}
+/* Music: barfeeli hawa + tooti music box */
+function music(){
+  const wind=noiseSrc(400,.25,true), lfo=ctx.createOscillator(), depth=ctx.createGain();
+  lfo.frequency.value=.12;depth.gain.value=220;lfo.connect(depth).connect(wind.frequency);lfo.start();
+  const tune=[880,831,659,0,698,659,523,0,554,0,0,0];let n=0;
+  timer=setInterval(()=>{const f=tune[n++%12];if(f){tone(f,2,.07,'triangle');tone(f/2*1.03,2.4,.04);}if(n%12===0)tone(55,5,.25,'sawtooth');},650);
+}
+/* Barf */
+const cv=$('#snow'),g=cv.getContext('2d');
+const flakes=Array.from({length:160},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,v:.0008+Math.random()*.002}));
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};addEventListener('resize',fit);fit();
+(function fall(t=0){
+  g.clearRect(0,0,cv.width,cv.height);g.fillStyle='#fffc';
+  for(const f of flakes){f.y=(f.y+f.v)%1;g.beginPath();g.arc(f.x*cv.width+Math.sin(t/900+f.r*9)*12,f.y*cv.height,f.r,0,7);g.fill();}
+  requestAnimationFrame(fall);
+})();
+/* ---------- Drawings ---------- */
+const house=`<circle cx="320" cy="80" r="30" fill="#e8e6d0" opacity=".85"/>
+<path d="M0 500Q120 470 220 500T400 495V900H0Z" fill="#c6d2e0"/>
+<path d="M40 500V250h-5l-25-70m25 70l30-50M370 505V300l25-60m-25 100l-30-45" stroke="#05070c" stroke-width="7" fill="none"/>
+<path d="M90 500V290h220v210Z" fill="#12141c"/><path d="M70 300L200 180l130 120Z" fill="#07080d"/><path d="M70 300L200 180l130 120-14 2L200 196 84 302Z" fill="#dce6f0"/>
+<g fill="#030305" stroke="#3b3f4d" stroke-width="4"><path d="M110 330h50v55h-50zM240 330h50v55h-50z"/></g><path d="M135 330v55M110 357h50M265 330v55M240 357h50" stroke="#3b3f4d"/>
+<circle cx="256" cy="348" r="3" fill="#f22"/><circle cx="272" cy="348" r="3" fill="#f22"/>`;
+const door=`<g id="door" class="hot" role="button" tabindex="0" aria-label="Ghar ka gate"><path d="M172 500v-95q28-28 56 0v95Z" fill="#3a1d12" stroke="#000" stroke-width="4"/><circle cx="216" cy="455" r="5" fill="#c9a44a"/></g>`;
+const arrow=(x,y,t)=>`<g class="arrow" text-anchor="middle"><text x="${x}" y="${y-34}">${t}</text><path d="M${x-7} ${y-28}h14v14h9L${x} ${y}l-16-14h9Z"/></g>`;
+function task(t){const b=$('#task');b.style.display='block';b.textContent='Task: '+t;tone(990,.4,.15,'square');}
+function on(id,fn){
+  const e=document.getElementById(id);
+  e.onclick=()=>{e.onclick=e.onkeydown=null;tone(150,.2,.4,'square');fn();};
+  e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.onclick();}};
+}
+/* ---------- Game ---------- */
+function outside(){
+  svg.innerHTML=house+door;task('Ghar ke gate par click karke andar ghuso');
+  on('door',dark);
+}
+function dark(){
+  document.body.style.background='#000';cv.style.display='none';noiseSrc(150,1,false);
+  svg.innerHTML=`<g id="bulb" class="hot" role="button" tabindex="0" aria-label="Bulb"><path d="M200 0v100" stroke="#333" stroke-width="3"/><circle cx="200" cy="130" r="30" fill="#2b2b28" stroke="#666"/><path d="M188 100h24v10h-24z" fill="#555"/></g><path class="arrow" d="M193 215h14v-30h9L200 165l-16 20h9Z"/><text x="200" y="245" text-anchor="middle" class="arrow">Yaha click karo</text>`;
+  task('Bulb on karo');on('bulb',lit);
+}
+function lit(){
+  document.body.style.background='#2a1d33';
+  const books=[0,1,2,3,4,5].map(i=>`<rect x="${292+i*13}" y="${120+(i%3)*5}" width="10" height="${40-(i%3)*5}" fill="${['#c96f6f','#e0b36a','#7fa6a0','#9b86c4'][i%4]}"/>`).join('');
+  svg.innerHTML=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".65"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop offset="0" stop-color="#8a5a38"/><stop offset="1" stop-color="#3f2618"/></linearGradient></defs>
+  <rect x="-900" y="-300" width="2200" height="750" fill="#3b2a48"/><rect x="-900" y="450" width="2200" height="600" fill="url(#wood)"/>
+  <path d="M-900 450H1300M-900 500H1300M-900 560H1300" stroke="#0004" stroke-width="2"/>
+  <ellipse cx="220" cy="520" rx="175" ry="42" fill="#a5546a" opacity=".75"/><ellipse cx="220" cy="520" rx="140" ry="30" fill="none" stroke="#f3d9c0" stroke-width="3"/>
+  <circle cx="200" cy="90" r="150" fill="url(#glow)"/><path d="M200 -300V60" stroke="#222" stroke-width="3"/><path d="M170 95q5-38 30-38t30 38Z" fill="#e8b86a"/><circle cx="200" cy="98" r="10" fill="#fff3c4"/>
+  <path d="M-20 25Q100 75 200 30T420 25" stroke="#222" fill="none"/>${[20,60,100,140,260,300,340,380].map((x,i)=>`<circle cx="${x}" cy="${i%4===0||i%4===3?42:52}" r="4" fill="#ffe08a"/>`).join('')}
+  <path d="M286 162h96v6h-96z" fill="#6b4530"/>${books}
+  <rect x="135" y="105" width="65" height="80" fill="#f3e3cc" stroke="#8a5a38" stroke-width="6"/><circle cx="178" cy="130" r="10" fill="#e98a6a"/><path d="M138 182l22-35 16 22 10-12 11 25Z" fill="#5f7d73"/>
+  <g id="secret" class="hot" role="button" tabindex="0" aria-label="Band darwaza"><rect x="6" y="205" width="92" height="245" fill="#241410" stroke="#8a5a38" stroke-width="6"/><path d="M18 220h68v90H18zM18 340h68v95H18z" fill="none" stroke="#5a3824" stroke-width="3"/><circle cx="84" cy="330" r="5" fill="#d9b25a"/>
+  <rect x="10" y="255" width="84" height="30" fill="#e9dcc0" transform="rotate(-6 52 270)"/><text x="52" y="276" text-anchor="middle" transform="rotate(-6 52 270)" font-family="VT323,monospace" font-size="19" fill="#a80f12">KHOLNA MAT</text></g>
+  <rect x="106" y="208" width="290" height="190" rx="12" fill="#0d0d10" stroke="#55505c" stroke-width="3"/><rect id="tvscreen" x="115" y="217" width="272" height="163" rx="4" fill="#07090c"/>
+  <path d="M130 225h90l-80 140h-20Z" fill="#fff" opacity=".05"/>
+  <rect x="110" y="404" width="282" height="55" rx="6" fill="#6b4530"/><path d="M204 404v55M298 404v55M130 459v18M372 459v18" stroke="#2c1a10" stroke-width="4"/>
+  <path d="M38 500h30l-5 35H43Z" fill="#c9764f"/><path d="M53 500q-35-25-28-55 25 15 28 55q0-55 22-70 8 40-22 70q20-30 40-30-8 28-40 30" fill="#5f8a5a"/>
+  <g id="power" class="hot" role="button" tabindex="0" aria-label="TV ka button"><circle cx="370" cy="389" r="8" fill="#e0242a" stroke="#fff" stroke-width="1.5"/><circle cx="370" cy="389" r="20" fill="transparent"/></g>
+  <g id="remote" class="hot" role="button" tabindex="0" aria-label="Remote"><rect x="305" y="480" width="40" height="95" rx="12" fill="#15151a" stroke="#999"/><circle cx="325" cy="498" r="9" fill="#d01820"/><path d="M314 520h22M314 534h22M314 548h22" stroke="#999" stroke-width="6" stroke-dasharray="6 2"/></g>
+  <g id="mark">${arrow(370,375,'TV button')}</g>`;
+  const secret=()=>on('secret',async()=>{await jumpScare();secret();});
+  secret();
+  task('TV ka button on karo');
+  on('power',()=>{
+    noiseSrc(3000,.5,false);
+    $('#tvscreen').setAttribute('fill','#8fa9b0');
+    $('#mark').innerHTML=arrow(325,478,'Remote');
+    task('Remote on karo');on('remote',playFilm);
+  });
+}
+function playFilm(){
+  clearInterval(timer);master.gain.value=0;   // creepy music band
+  $('#task').style.display='none';
+  $('#film').style.display='flex';
+  play();
+}
+const vid=$('#vid');
+function play(){
+  $('#after').hidden=true;$('#err').textContent='';vid.controls=false;vid.currentTime=0;
+  vid.play().catch(()=>{vid.controls=true;});
+}
+const finish=()=>$('#after').hidden=false;
+vid.onended=finish;
+vid.onerror=()=>{$('#err').textContent='rishibdywish.mp4 nahi mili. Video ko isi folder me rakho.';finish();};
+$('#again').onclick=play;
+$('#next').onclick=()=>location.href='hbd.html';
+/* ---------- Kahani ---------- */
+async function jumpScare(){
+  $('#scare').style.display='grid';noiseSrc(2500,1.2,false);
+  [950,1013,1480].forEach(f=>tone(f,1.4,.2,'sawtooth'));
+  await sleep(1400);$('#scare').style.display='none';
+}
+async function say(t){
+  line.textContent='';
+  for(const c of t){line.textContent+=c;if(c!==' ')tone(700+Math.random()*500,.04,.05,'square');await sleep('.?!'.includes(c)?300:70);}
+}
+const ghost=new Image();ghost.onload=()=>{ghost.className='face';$('#scare .face').replaceWith(ghost);};ghost.src='bhoot.jpg';
+svg.innerHTML=house+door;
+$('#start').onclick=async()=>{
+  ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  const comp=ctx.createDynamicsCompressor();comp.connect(ctx.destination);
+  master=ctx.createGain();master.connect(comp);
+  btns.innerHTML='';music();
+  await say('Mubarak ho Rishi, tum main padaav me aa chuke ho. Ab tumhe apne astitva ka raaz pata lagega. Tyaar ho aage jaane ke liye?');
+  btns.innerHTML='<button id="yes" disabled>YES</button><button id="no">NO</button>';
+  const yes=$('#yes'),no=$('#no');
+  no.onclick=async()=>{no.disabled=true;await jumpScare();yes.disabled=false;};
+  yes.onclick=()=>{$('#story').remove();outside();};
+};
+</script>
+</body>
+</html>

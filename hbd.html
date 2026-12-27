@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Rishi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Manrope:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'Manrope',system-ui,sans-serif;color:#fdf3e7}
+body{background:radial-gradient(ellipse at 50% 110%,#5b2350,#1d0f2e 55%,#080611)}
+#gl{position:fixed;inset:0;opacity:0;transition:opacity 2s}
+#stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center;perspective:900px;pointer-events:none}
+#stage>*{pointer-events:auto}
+h1{font:700 clamp(40px,9vw,104px)/1.1 'Playfair Display',serif;background:linear-gradient(100deg,#b8863b,#fff1c9 35%,#e8b96a 55%,#fff6dc 70%,#b8863b);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 24px #000a);animation:rise 1s cubic-bezier(.2,.9,.2,1),shine 5s linear infinite;padding-bottom:8px}
+h1.letter{font-size:min(56vw,52vh)}
+.out{transition:.45s ease-in;opacity:0;transform:translateZ(-400px) rotateX(35deg)}
+.title{align-self:center;margin-bottom:auto}
+button,label{font:inherit;font-size:16px;color:#fdf3e7;background:#ffffff14;border:1px solid #e8c58a88;border-radius:40px;padding:13px 30px;cursor:pointer;backdrop-filter:blur(12px);transition:transform .25s,background .25s;display:inline-block;margin:4px}
+button:hover,label:hover,button:focus-visible{transform:translateY(-3px);background:#e8c58a33}
+.glass{width:min(94vw,920px);padding:12px;border-radius:26px;background:linear-gradient(135deg,#ffe9bd88,#ffffff14 40%,#ff9ecb55);box-shadow:0 30px 80px #000a,0 0 60px #e8a86a44;transform-style:preserve-3d;transition:transform .2s;animation:rise 1.2s cubic-bezier(.2,.9,.2,1)}
+video{display:block;width:100%;max-height:62vh;border-radius:16px;background:#000}
+#hang{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:#eef0f3;color:#222;font:16px system-ui,sans-serif;transition:opacity .7s}
+#box{text-align:center;max-width:360px}
+#box button{color:#222;background:#fff;border:1px solid #bbb;border-radius:6px;padding:9px 20px}
+.spin{width:42px;height:42px;margin:0 auto 18px;border:4px solid #ccd;border-top-color:#557;border-radius:50%;animation:spin 1s steps(10) infinite}
+@keyframes rise{from{opacity:0;transform:translateY(70px) translateZ(-300px) rotateX(-55deg)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes spin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){h1,.glass{animation:none}}
+#full{position:fixed;inset:0;width:100%;height:100%;max-height:none;border-radius:0;object-fit:contain;z-index:3}
+#bar{position:fixed;left:0;right:0;bottom:12vh;z-index:4;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<main id="stage"></main>
+<div id="hang"><div id="box"><div class="spin"></div><p id="msg">Loading…</p><p id="opts" hidden><button>Wait</button> <button>Close page</button></p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const stage=document.getElementById('stage'),hang=document.getElementById('hang'),gl=document.getElementById('gl');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ctx,out,timer,videoSrc='meow.mp4';
+setTimeout(()=>{document.getElementById('msg').textContent='Page Unresponsive. The page has stopped responding.';document.getElementById('opts').hidden=false;},2500);
+
+/* ---------- 3D cake ---------- */
+function scene3d(){
+  if(!window.THREE)return;
+  const R=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);
+  S.add(new THREE.HemisphereLight(0xffe6f2,0x2a1540,.75));
+  const sun=new THREE.DirectionalLight(0xffdfb0,.8);sun.position.set(4,8,5);sun.castShadow=true;S.add(sun);
+  const cake=new THREE.Group();S.add(cake);
+  const mat=(c,m=0,r=.45)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+  function add(geo,m,x,y,z){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;cake.add(o);return o;}
+  const cyl=(r,h)=>new THREE.CylinderGeometry(r,r,h,64), ball=r=>new THREE.SphereGeometry(r,24,18);
+  add(cyl(2.5,.14),mat(0xd9a95b,.8,.25),0,-1.45,0);
+  [[2,1,-.88,0xf4a6c1],[1.45,.9,.07,0xfff0dd],[.95,.8,.92,0xc9a7f0]].forEach(([r,h,y,c])=>{
+    add(cyl(r,h),mat(c),0,y,0);
+    for(let i=0;i<r*22;i++){const a=i/(r*22)*Math.PI*2;
+      add(ball(.11),mat(0xfffaf3),Math.cos(a)*r,y+h/2,Math.sin(a)*r);
+      if(i%3===0)add(ball(.07),mat(0xd9a95b,.9,.2),Math.cos(a)*(r+.02),y-h/5,Math.sin(a)*(r+.02));}
+  });
+  const flames=[];
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2,x=Math.cos(a)*.55,z=Math.sin(a)*.55;
+    add(cyl(.05,.55),mat(0xffd36e),x,1.6,z);
+    const f=add(ball(.09),new THREE.MeshBasicMaterial({color:0xffb22e}),x,2,z);f.scale.y=1.9;flames.push(f);}
+  const glow=new THREE.PointLight(0xffa640,1.2,7);glow.position.y=2.4;cake.add(glow);
+  const balloons=[0xff7eb6,0xe8c070,0xa98bff,0x6fd3e8,0xff9a8b,0xe8c070,0xff7eb6,0xa98bff].map((c,i)=>{
+    const b=new THREE.Mesh(ball(.55),mat(c,.45,.2));b.scale.y=1.25;
+    b.position.set((i%2?1:-1)*(3+Math.random()*2.5),-8+i*1.7,-1-Math.random()*4);S.add(b);return b;});
+  const pts=new Float32Array(1800).map(()=>(Math.random()-.5)*22);
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pts,3));
+  const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffdf9e,size:.06,transparent:true,opacity:.85}));S.add(stars);
+  let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+  const fit=()=>{R.setSize(innerWidth,innerHeight,false);gl.style.cssText+='width:100%;height:100%';cam.aspect=innerWidth/innerHeight;cam.position.set(0,3.2,cam.aspect<1?15:10);cam.lookAt(0,.7,0);cam.updateProjectionMatrix();};
+  addEventListener('resize',fit);fit();
+  (function draw(t=0){
+    cake.rotation.y=t/3500+mx;
+    flames.forEach((f,i)=>f.scale.set(1,1.8+Math.sin(t/70+i*2)*.25,1));
+    balloons.forEach((b,i)=>{b.position.y+=.008+i*.0007;b.position.x+=Math.sin(t/900+i)*.004;if(b.position.y>8)b.position.y=-7;});
+    stars.rotation.y=t/30000;R.render(S,cam);requestAnimationFrame(draw);
+  })();
+}
+/* ---------- Music ---------- */
+function note(f,when,dur,vol){
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+when;
+  o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(out);o.start(t);o.stop(t+dur);
+}
+function music(){
+  const C=262,D=294,E=330,F=349,G=392,A=440,B=466,H=523;
+  const song=[[C,.75],[C,.25],[D,1],[C,1],[F,1],[E,2],[C,.75],[C,.25],[D,1],[C,1],[G,1],[F,2],[C,.75],[C,.25],[H,1],[A,1],[F,1],[E,1],[D,2],[B,.75],[B,.25],[A,1],[F,1],[G,1],[F,2]];
+  let t=0;for(const [f,d] of song){note(f*2,t,1.6,.12);note(f*4,t,.8,.025);note(f/2,t,1.4,.07);t+=d*.52;}
+  timer=setTimeout(music,t*1000+1500);
+}
+/* ---------- Story ---------- */
+async function show(html,cls,ms){
+  stage.innerHTML=`<h1 class="${cls}">${html}</h1>`;
+  await sleep(ms);stage.firstChild.classList.add('out');await sleep(450);
+}
+function video(){
+  clearTimeout(timer);ctx.suspend();
+  stage.style.perspective='none';   // warna video poori screen par nahi failti
+  stage.innerHTML=`<video id="full" src="${videoSrc}" playsinline disablepictureinpicture></video><div id="bar"></div>`;
+  const v=document.getElementById('full'),bar=document.getElementById('bar');
+  // browser ijazat de to asli fullscreen (address bar bhi chhup jaata hai)
+  const goFull=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});};
+  goFull();v.onclick=()=>{goFull();if(v.paused&&!v.ended)v.play();};
+  v.oncontextmenu=e=>e.preventDefault();
+  v.onended=()=>{
+    bar.innerHTML='<button id="again">Play again</button><button id="next">Next</button>';
+    document.getElementById('again').onclick=()=>{bar.innerHTML='';v.currentTime=0;v.play();};
+    document.getElementById('next').onclick=()=>location.href='wish.html';
+  };
+  v.onerror=()=>{
+    bar.innerHTML='<p>Video nahi mili ya format support nahi hai.</p><label>Video chuno<input type="file" accept="video/*" hidden></label>';
+    bar.querySelector('input').onchange=e=>{if(e.target.files[0]){videoSrc=URL.createObjectURL(e.target.files[0]);video();}};
+  };
+  v.play().catch(e=>{
+    if(e.name!=='NotAllowedError')return;   // file na mile to 'Video chuno' wala option rahe
+    bar.innerHTML='<button>Video chalao</button>';
+    bar.firstChild.onclick=()=>{bar.innerHTML='';v.play();};
+  });
+}
+document.querySelectorAll('#opts button').forEach(b=>b.onclick=async()=>{
+  ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  out=ctx.createDynamicsCompressor();out.connect(ctx.destination);
+  document.documentElement.requestFullscreen?.().catch(()=>{});
+  hang.style.opacity=0;setTimeout(()=>hang.remove(),700);
+  await show('Prankkkkkkkkkkk!','',2600);
+  music();
+  for(const c of 'HAPPY')await show(c,'letter',650);
+  try{scene3d();gl.style.opacity=1;}catch(e){}
+  await show('Happy Birthday,<br>Rishi','title',6500);
+  gl.style.opacity=.3;
+  video();
+});
+</script>
+</body>
+</html>

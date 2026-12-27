@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr. Rishi...</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--void:#000;--bone:#c9d1c0;--blood:#a80f12;--rot:#6f8a5c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--void);overflow:hidden}
+body{font-family:'VT323',monospace;color:var(--bone)}
+#tv{position:fixed;inset:0;overflow-y:auto;display:flex;padding:24px;background:radial-gradient(ellipse at center,#0c110b 0%,#000 75%)}
+#screen{margin:auto;width:100%;max-width:760px;text-align:center}
+.text{font-size:clamp(26px,6vw,46px);line-height:1.25;text-shadow:2px 0 var(--blood),-2px 0 #244a52;animation:flicker 3s infinite}
+.text::after{content:"█";animation:blink .8s steps(1) infinite}
+button{display:block;width:100%;margin:12px 0;padding:12px 16px;font:inherit;font-size:clamp(22px,4.5vw,30px);color:var(--bone);background:#000;border:2px solid var(--rot);cursor:pointer;text-align:left}
+button:hover:enabled,button:focus-visible{border-color:var(--blood);outline:none;color:#fff;box-shadow:0 0 14px var(--blood)}
+button:disabled{cursor:default}
+button.right{background:#1d3a14;border-color:#7fd15a}
+button.wrong{background:#3d0506;border-color:var(--blood)}
+.center{text-align:center;max-width:340px;margin:28px auto 0}
+h2{font-weight:400;font-size:clamp(28px,6vw,44px);margin-bottom:18px}
+/* CRT scanlines + noise */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 120px 30px #000}
+.tvoff{animation:off .9s ease-in forwards}
+.glitch{animation:glitch .35s steps(2) 3}
+@keyframes blink{50%{opacity:0}}
+@keyframes flicker{0%,100%{opacity:1}47%{opacity:.85}49%{opacity:.35}51%{opacity:.95}}
+@keyframes off{0%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1,.006);filter:brightness(30);background:#fff}75%{transform:scale(.3,.006);background:#fff}100%{transform:scale(0,0);background:#fff}}
+@keyframes glitch{25%{transform:translate(-9px,3px)}75%{transform:translate(8px,-2px)}}
+*,button:enabled,button:disabled{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 2C12 4 20 11 23 19L19 23C11 18 5 11 2 2Z' fill='%23dfe4e8' stroke='%23333'/%3E%3Cpath d='M18 24L24 18' stroke='%23999' stroke-width='3'/%3E%3Cpath d='M22 22L29 29' stroke='%234a2412' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M3 3l5 4-2 3z' fill='%23a80f12'/%3E%3C/svg%3E") 2 2, pointer}
+.drip{position:fixed;top:0;width:5px;height:0;background:var(--blood);border-radius:0 0 6px 6px;z-index:4;pointer-events:none;animation:drip 7s ease-in forwards}
+.eyes{position:fixed;z-index:3;pointer-events:none;color:#e01418;font-size:30px;letter-spacing:14px;text-shadow:0 0 12px red;animation:eyes 2.6s forwards}
+#scare{position:fixed;inset:0;z-index:4;background:#1c0000;display:none;place-items:center}
+#scare .face{width:min(90vw,90vh);animation:lunge .9s ease-out}
+@keyframes drip{to{height:45vh;opacity:.5}}
+@keyframes eyes{0%,100%{opacity:0}30%,70%{opacity:1}50%{opacity:0}}
+@keyframes lunge{from{transform:scale(.3)}to{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.text,.glitch,#scare .face{animation:none}}
+.hand{position:fixed;width:clamp(80px,18vw,170px);fill:#8e0508;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 2px #3a0000);animation:hand 4s forwards}
+@keyframes hand{0%{opacity:0;scale:1.5}6%{opacity:.9;scale:1}75%{opacity:.8}100%{opacity:0;translate:0 40px}}
+#scare.big .face{width:120vmax;animation:lunge .35s ease-out,shake .12s linear .35s infinite}
+@keyframes shake{25%{translate:-4vw 2vh}50%{translate:3vw -3vh;rotate:5deg}75%{translate:-2vw -1vh;rotate:-5deg}}
+@media (prefers-reduced-motion:reduce){#scare.big .face{animation:none}}
+.hand{filter:url(#blood) drop-shadow(0 3px 2px #200)}
+.drip{width:7px;background:linear-gradient(90deg,#2b0000,#9c0a0d 40%,#4a0103)}
+.drip::after{content:"";position:absolute;bottom:-9px;left:-3px;width:13px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 35%,#e05a5a,#8a0508 30%,#300 90%)}
+img.face{object-fit:contain;max-height:100vh}
+</style>
+</head>
+<body>
+<main id="tv"><div id="screen">
+  <button id="start" class="center" style="text-align:center">▶ RISHI KA RAAJ <br>Chutado me dam hai to hi play karna...</button>
+</div></main>
+<svg width="0" height="0" style="position:absolute"><filter id="blood" x="-30%" y="-30%" width="160%" height="160%">
+<feTurbulence baseFrequency=".12" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+<feTurbulence baseFrequency=".05" numOctaves="4" seed="5"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 -.9"/><feComposite in2="d" operator="in" result="dark"/>
+<feMerge><feMergeNode in="d"/><feMergeNode in="dark"/></feMerge></filter></svg>
+<div id="scare" aria-hidden="true"><svg class="face" viewBox="0 0 200 200">
+<defs><radialGradient id="skin" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#d8d6c8"/><stop offset=".6" stop-color="#8d9182"/><stop offset="1" stop-color="#1d211c"/></radialGradient>
+<filter id="grain" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence baseFrequency=".09" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence baseFrequency=".7" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode in="d"/><feMergeNode/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<g filter="url(#grain)">
+<path d="M100 8C45 8 30 70 22 195h156C170 70 155 8 100 8Z" fill="#050505"/>
+<path d="M100 26C62 26 52 66 57 105c5 42 24 82 43 82s38-40 43-82c5-39-5-79-43-79Z" fill="url(#skin)"/>
+<g filter="url(#soft)" fill="#0a0202"><ellipse cx="79" cy="87" rx="17" ry="14"/><ellipse cx="121" cy="87" rx="17" ry="14"/><ellipse cx="100" cy="148" rx="17" ry="28"/></g>
+<circle cx="80" cy="88" r="4" fill="#eee"/><circle cx="120" cy="88" r="4" fill="#eee"/><circle cx="80" cy="88" r="1.5"/><circle cx="120" cy="88" r="1.5"/>
+<path d="M76 98q-3 20 2 40M124 98q4 26-3 50M110 170l3 22M94 38l6 14-5 9 7 13" stroke="#6b0305" stroke-width="2.5" fill="none"/>
+<path d="M88 130l4 9 4-9 4 8 4-8 4 9 4-9" fill="#b9ab85"/>
+<path d="M80 24C58 60 72 100 56 180M118 24c26 40 4 80 28 160M100 22q-18 30-12 56" stroke="#030303" stroke-width="5" fill="none"/>
+</g></svg></div>
+
+<script>
+const tv=document.getElementById('tv'), screen_=document.getElementById('screen');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ctx, master;
+
+/* ---------- Sound (browser me hi banta hai, koi file nahi chahiye) ---------- */
+function tone(freq,dur,vol,type='sine',when=0){
+  const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime+when;
+  o.type=type; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+.01);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(master); o.start(t); o.stop(t+dur);
+}
+const typeSound=()=>tone(700+Math.random()*500,.04,.08,'square');
+
+function startMusic(){
+  // gehra drone, thoda besura
+  [55,58.3,82.4].forEach((f,i)=>{
+    const o=ctx.createOscillator(), g=ctx.createGain(), filter=ctx.createBiquadFilter();
+    const lfo=ctx.createOscillator(), depth=ctx.createGain();
+    o.type='sawtooth'; o.frequency.value=f;
+    filter.type='lowpass'; filter.frequency.value=260;
+    g.gain.value=.07; lfo.frequency.value=.07+i*.05; depth.gain.value=.05;
+    lfo.connect(depth).connect(g.gain);
+    o.connect(filter).connect(g).connect(master);
+    o.start(); lfo.start();
+  });
+  // purane music box jaisi dheemi dhun
+  const notes=[659,622,659,494,523,0,466,0];
+  let n=0;
+  setInterval(()=>{
+    const f=notes[n++%notes.length];
+    if(f){tone(f,1.6,.07,'triangle'); tone(f*1.015,1.6,.03,'sine',.18);}
+  },700);
+}
+
+/* ---------- Darawne effects ---------- */
+function noise(dur,vol,freq){
+  const buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);
+  const src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+  src.buffer=buf; f.type='bandpass'; f.frequency.value=freq; g.gain.value=vol;
+  src.connect(f).connect(g).connect(master); src.start();
+}
+function addFx(cls,css,text,life){
+  const e=document.createElement('div');
+  e.className=cls; e.style.cssText=css; e.textContent=text;
+  document.body.appendChild(e); setTimeout(()=>e.remove(),life);
+}
+function haunt(){
+  setInterval(()=>addFx('drip',`left:${Math.random()*100}vw`,'',7000),1800);
+  setInterval(()=>{
+    addFx('eyes',`left:${5+Math.random()*75}vw;top:${Math.random()<.5?6:85}vh`,'●●',2600);
+    noise(1.8,.5,1400+Math.random()*900);   // phusphusahat
+  },6500);
+  setInterval(()=>{tone(48,.25,.5); tone(44,.3,.4,'sine',.28);},1300);  // dhadkan
+}
+function handPrint(){
+  const h=document.createElement('div');
+  h.innerHTML=`<svg class="hand" viewBox="0 0 100 130" style="left:${Math.random()*78}vw;top:${Math.random()*72}vh;rotate:${Math.random()*70-35}deg">
+  <ellipse cx="52" cy="82" rx="27" ry="30"/><g stroke="#8e0508" stroke-width="12" stroke-linecap="round" fill="none">
+  <path d="M32 68L22 30M45 58L42 12M60 58L65 14M72 68L85 32M32 90L9 72"/><path stroke-width="4" d="M42 105v20M62 100v28"/></g><g><circle cx="10" cy="40" r="3"/><circle cx="92" cy="70" r="4"/><circle cx="86" cy="112" r="2"/><circle cx="14" cy="112" r="5"/><circle cx="66" cy="4" r="2"/></g></svg>`;
+  if(handReady){
+    const old=h.querySelector('svg'), im=handImg.cloneNode();
+    im.className='hand'; im.style.cssText=old.style.cssText; old.replaceWith(im);
+  }
+  document.body.appendChild(h); tone(70,.4,.5); setTimeout(()=>h.remove(),4000);
+}
+async function jumpScare(big){
+  const box=document.getElementById('scare'), ms=big?2400:900;
+  box.classList.toggle('big',!!big);
+  box.style.display='grid';
+  noise(ms/1000,big?1.6:.9,2500);
+  [950,1010].concat(big?[1480,1570,55]:[]).forEach(f=>tone(f,ms/1000,big?.25:.18,'sawtooth'));
+  if(big && navigator.vibrate) navigator.vibrate([400,100,900]);
+  await sleep(ms);
+  box.style.display='none';
+}
+
+/* ---------- Typing ---------- */
+async function say(msg,scareAt){
+  screen_.innerHTML='<p class="text" aria-live="polite"></p>';
+  const p=screen_.firstChild;
+  const chars=[...msg];
+  for(const [i,c] of chars.entries()){
+    p.textContent+=c;
+    if(c!==' ') typeSound();
+    if(i%18===12) handPrint();
+    if(i===scareAt) await jumpScare();
+    await sleep('.?,'.includes(c)?350:75);
+  }
+  await sleep(1800);
+  while(chars.length){           // ulta type hoke gayab
+    chars.pop(); p.textContent=chars.join('');
+    typeSound();
+    await sleep(30);
+  }
+  await sleep(600);
+}
+
+async function tvOff(){
+  tone(1800,.7,.15,'sawtooth'); tone(60,.9,.4);
+  tv.classList.add('tvoff');
+  await sleep(1400);
+  screen_.innerHTML='';
+  tv.classList.remove('tvoff');
+}
+
+/* ---------- Quiz ---------- */
+const quiz=[
+ ['What is the capital of India?',['Mumbai','New Delhi','Kolkata','Chennai'],1],
+ ['Which is the largest planet in our solar system?',['Mars','Saturn','Jupiter','Earth'],2],
+ ['What is the national bird of India?',['Peacock','Parrot','Pigeon','Swan'],0],
+ ['How many bones are there in an adult human body?',['201','206','212','300'],1],
+ ['Who was the first Prime Minister of India?',['Sardar Patel','Rajendra Prasad','Jawaharlal Nehru','Lal Bahadur Shastri'],2]
+];
+let qi=0, score=0;
+
+function showQuestion(){
+  const [q,opts,ans]=quiz[qi];
+  screen_.innerHTML=`<h2>Step ${qi+1} / ${quiz.length}<br>${q}</h2>`;
+  opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.textContent=o;
+    b.onclick=async()=>{
+      const all=screen_.querySelectorAll('button');
+      all.forEach(x=>x.disabled=true);
+      all[ans].classList.add('right');
+      if(i===ans){score++; tone(880,.3,.15,'triangle');}
+      else{
+        b.classList.add('wrong'); tone(90,.6,.35,'sawtooth');
+        screen_.classList.add('glitch');
+        if(qi!==2) await jumpScare();
+      }
+      if(qi===2){ await sleep(500); for(let k=0;k<4;k++) handPrint(); await jumpScare(true); }
+      await sleep(1300);
+      screen_.classList.remove('glitch');
+      ++qi<quiz.length?showQuestion():showResult();
+    };
+    screen_.appendChild(b);
+  });
+}
+
+function showResult(){
+  const line=score===5?'Tum taiyaar ho...':score>=3?'Theek hai... par kaafi nahi.':'Tum kuch nahi jaante...';
+  screen_.innerHTML=`<h2>Mr. Rishi, aapka result<br>${score} / ${quiz.length}</h2>
+  <p class="text">${line}</p>
+  <button class="center" style="text-align:center" onclick="location.href='chess.html'">Next</button>`;
+}
+
+/* ---------- Apni photo: bhoot.jpg aur hand.png isi folder me rakho ---------- */
+const ghostImg=new Image();
+ghostImg.onload=()=>{ghostImg.className='face'; document.querySelector('#scare .face').replaceWith(ghostImg);};
+ghostImg.src='bhoot.jpg';
+let handReady=false;
+const handImg=new Image(); handImg.onload=()=>handReady=true; handImg.src='hand.png';
+
+/* ---------- Kahani shuru ---------- */
+document.getElementById('start').onclick=async()=>{
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  ctx.resume();
+  master=ctx.createGain(); master.connect(ctx.destination);
+  startMusic();
+  haunt();
+  screen_.innerHTML='';
+  await sleep(2500);             // movie jaisi kaali screen
+  await say('Mr. Rishi, kaise hain aap? Umeed hai ki acche honge.');
+  await say('Tum kahan se aaye ho, kaise aaye ho, jaante ho? Apne astitva ka raaz jaante ho? Shayad nahi jaante kuch bhi.......',62);
+  await say('Toh chalo, dikhate hain tumhe apne astitva ki gatha.',30);
+  await tvOff();
+  await say('Ek ek step poore karte jaao...');
+  showQuestion();
+};
+</script>
+</body>
+</html>
